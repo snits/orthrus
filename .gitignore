@@ -13,3 +13,6 @@
 # graphify working directory
 **/graphify-out/
 /.scratchpad/
+
+# Beads / Dolt files (added by bd init)
+.beads/proxieddb/

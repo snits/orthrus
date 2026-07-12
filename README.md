@@ -132,6 +132,27 @@ The two heads are independent — you cannot render with macroquad and then quer
 - Use **kittest** for widget behavior (clicks, state changes, accessibility)
 - Use **visual** for rendered appearance (layout, colors, regression detection)
 
+### Bridging the two heads
+
+You cannot click a widget with kittest and then assert on the rendered frame — the heads
+run in different processes with different event loops. When a test wants "after
+interaction X, the render looks like Y", split it at the state boundary:
+
+1. A **kittest** test proves the interaction produces the state: click "Increment",
+   assert `state.count == 1`.
+2. A **visual** test constructs that post-interaction state directly and snapshots the
+   render:
+
+```rust
+let mut state = MyApp::new_test_state();
+state.count = 1; // the state the kittest test proved the click produces
+// render + capture_frame + compare_images as usual
+```
+
+Because `build_ui` renders the UI as a pure function of state, injecting the
+post-interaction state is equivalent to having performed the interaction. The state value
+is the contract between the two tests.
+
 ## License
 
 MIT

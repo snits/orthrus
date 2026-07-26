@@ -17,3 +17,4 @@
 # Beads / Dolt files (added by bd init)
 .beads/proxieddb/
 .mcp.json
+.kata.local.toml

@@ -5,9 +5,12 @@ all-features = true
 # macroquad has known soundness issues (RUSTSEC-2025-0035) with no fix available.
 # paste is unmaintained (RUSTSEC-2024-0436) — transitive dep via metal/wgpu-hal.
 # We accept these risks as macroquad is a core dependency.
+# ttf-parser is unmaintained (RUSTSEC-2026-0192) — transitive dep via macroquad/fontdue
+# and egui/epaint/ab_glyph. Upgrading egui alone would not remove it.
 ignore = [
     "RUSTSEC-2025-0035",
     "RUSTSEC-2024-0436",
+    "RUSTSEC-2026-0192",
 ]
 
 [licenses]

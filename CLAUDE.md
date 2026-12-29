@@ -2,39 +2,9 @@
 
 This file provides instructions and context for AI coding agents working on this project.
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
-## Beads Issue Tracker
+Issue tracking, shell rules and session-end steps are in AGENTS.md, loaded here:
 
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
-## Session Completion
-
-**When ending a work session**, complete the steps below.
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Land finished work by pull request** - Do the work on a branch and commit it there. After `/verify-branch` passes, push that branch and open a pull request. Jerry merges it. Ask Jerry before any other push, and never push to `main` without his permission.
-5. **Clean up** - Remove worktrees and branches whose work has landed. Keep the ones behind an open pull request.
-6. **Verify** - All changes are committed. Report anything that is not pushed.
-7. **Hand off** - Provide context for next session
-<!-- END BEADS INTEGRATION -->
-
+@AGENTS.md
 
 ## PROJECT SCALE CONTEXT
 
@@ -60,7 +30,7 @@ Dual-headed test harness for macroquad+egui apps. Both heads share the `Testable
 - **kittest head** (`src/harness.rs`) — headless widget testing via egui_kittest; behavior, clicks, state assertions
 - **visual head** (`src/visual.rs`) — frame capture + tolerant image comparison inside macroquad's event loop; rendered appearance
 
-The heads are independent by design: macroquad owns the event loop for visual tests, kittest runs headlessly. A Bevy visual head is spike-proven (bead orthrus-gt4, `.scratchpad/20260609-bevy-integration-feasibility.md`) but deliberately deferred until a Bevy-rendering consumer exists.
+The heads are independent by design: macroquad owns the event loop for visual tests, kittest runs headlessly. A Bevy visual head is spike-proven (kata orthrus#fafk, `.scratchpad/20260609-bevy-integration-feasibility.md`) but deliberately deferred until a Bevy-rendering consumer exists.
 
 ## Conventions & Patterns
 

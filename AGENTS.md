@@ -2,6 +2,8 @@
 
 This project uses **kata** for issue tracking. Run `kata quickstart` at session start for the full agent contract.
 
+Track all project work in kata, not in markdown TODO lists.
+
 ## Quick Reference
 
 ```bash

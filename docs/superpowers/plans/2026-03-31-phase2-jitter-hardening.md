@@ -380,7 +380,7 @@ validating the default stabilization count is sufficient."
 ### Task 5: Update Alpha Prime snapshot test to use ComparisonResult
 
 **Files:**
-- Modify: `/Users/jsnitsel/desert-island/alpha-prime/tests/alphaprime_snapshot.rs`
+- Modify: `~/desert-island/alpha-prime/tests/alphaprime_snapshot.rs`
 
 Now that comparison functions return `ComparisonResult`, update the Alpha Prime test to log the telemetry. This gives us baseline jitter measurements on each run.
 
@@ -417,7 +417,7 @@ egui_macroquad::ui(|ctx| {
 - [ ] **Step 2: Regenerate reference image** (pixels_per_point change may affect rendering)
 
 ```bash
-cd /Users/jsnitsel/desert-island/alpha-prime
+cd ~/desert-island/alpha-prime
 UPDATE_SNAPSHOTS=1 cargo test --test alphaprime_snapshot
 ```
 
@@ -433,13 +433,13 @@ Expected: PASS with telemetry showing observed jitter levels.
 
 Orthrus (if any changes needed):
 ```bash
-cd /Users/jsnitsel/desert-island/orthrus
+cd ~/desert-island/orthrus
 git add -A && git commit -s -m "..."
 ```
 
 Alpha Prime:
 ```bash
-cd /Users/jsnitsel/desert-island/alpha-prime
+cd ~/desert-island/alpha-prime
 git add tests/alphaprime_snapshot.rs tests/snapshots/default_state.png
 git commit -s -m "feat: use ComparisonResult telemetry and deterministic egui setup
 
